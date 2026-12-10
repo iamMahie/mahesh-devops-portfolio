@@ -53,14 +53,14 @@ aws eks update-kubeconfig --name [fill] --region ap-south-1
 
 ## Validation
 - Local: `docker compose up` → `curl localhost:8000/readyz`
-- Cluster: `kubectl get pods,gateway,httproute -n [fill]`; `kubectl rollout status deploy/[fill]`
-- Pipeline: [fill: link to green CI run] · [fill: link to green CD run]
+- Cluster: `kubectl get pods,gateway,httproute -n [need_to_fill]`; `kubectl rollout status deploy/[need_to_fill]`
+- Pipeline: [need_to_fill: link to green CI run] · [need_to_fill: link to green CD run]
 
 ## Evidence
-- ![CI run](docs/images/ci-green.png) <!-- [fill] -->
-- ![CD run](docs/images/cd-green.png) <!-- [fill] -->
-- ![kubectl get pods](docs/images/kubectl-pods.png) <!-- [fill] -->
-- ![App via HTTPS](docs/images/app-browser.png) <!-- [fill] -->
+- ![CI run](docs/images/ci-green.png) <!-- [need_to_fill] -->
+- ![CD run](docs/images/cd-green.png) <!-- [need_to_fill] -->
+- ![kubectl get pods](docs/images/kubectl-pods.png) <!-- [need_to_fill] -->
+- ![App via HTTPS](docs/images/app-browser.png) <!-- [need_to_fill] -->
 
 ## Design Trade-offs
 - Single NAT gateway: lower cost, single-AZ egress dependency
