@@ -24,7 +24,7 @@ runs:
           unzip -q /tmp/awscliv2.zip -d /tmp && /tmp/aws/install
         fi
 
-    # optional: ensure kubectl is installed (uncomment if you want it here)
+    # optional: ensure kubectl is installed
     # - name: Ensure kubectl is available
     #   shell: bash
     #   run: |
