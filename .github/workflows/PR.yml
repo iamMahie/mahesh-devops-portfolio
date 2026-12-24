@@ -12,7 +12,7 @@ on:
 permissions: {}
 jobs:
   lint-and-test:
-    name: Lint with ruff
+    name: Lint and tests
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -64,7 +64,7 @@ jobs:
     # Run pytest with coverage reporting
     # Generate coverage report in XML format and display missing lines in the terminal and fail if coverage is below 80%
       run: |
-        pytest --cov=. --cov-report=xml --cov-report=term-missing  --cov-fail-under=75
+        pytest --cov=wed-studiozs --cov-report=xml --cov-report=term-missing  --cov-fail-under=75
 
   docker-build:
     name: Build Docker image
@@ -76,8 +76,6 @@ jobs:
     # checkout the repository and set up Docker environment
     - name: Checkout repository
       uses: actions/checkout@v4
-    - name: Setup up Docker Buildx
-      uses: docker/setup-buildx-action@v4
 
     - name: Setup up Docker Buildx
       uses: docker/setup-buildx-action@v4
@@ -92,7 +90,7 @@ jobs:
         cache-from: type=gha
         cache-to: type=gha,mode=max
 
-    - name: Vulnerbility Scan with Trivy
+    - name: Vulnerability Scan with Trivy
       uses: aquasecurity/trivy-action@master
       with:
         image-ref: ${{ env.IMAGE_NAME }}:${{ github.sha }}
